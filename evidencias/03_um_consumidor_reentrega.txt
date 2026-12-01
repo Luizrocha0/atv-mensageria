@@ -1,0 +1,35 @@
+﻿$ .\.venv\Scripts\python.exe consumidor.py --max-seconds 52
+[2026-12-01 17:35:33.253] [PID 6964] Consumidor iniciado | QueueUrl=http://localhost:9324/000000000000/guias | WaitTimeSeconds=5 | Delay=0.15s
+[2026-12-01 17:35:33.326] [PID 6964] Guia gerada: G-R-001 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=6623560a-ec5d-4fbc-a012-744e1c4afce6
+[2026-12-01 17:35:33.587] [PID 6964] Guia gerada: G-R-002 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=5ce8d7d1-bfe2-4b47-b2d3-fbde7130b819
+[2026-12-01 17:35:33.844] [PID 6964] Guia gerada: G-R-003 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=ea0820dd-6c69-4e6d-8c96-36d5648698ba
+[2026-12-01 17:35:34.100] [PID 6964] Guia gerada: G-R-004 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=30a81b01-0096-418a-9846-ec5330a7d872
+[2026-12-01 17:35:34.365] [PID 6964] Guia gerada: G-R-005 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=df15892b-2353-4a3d-8d25-fc8da1a37455
+[2026-12-01 17:35:34.626] [PID 6964] Guia gerada: G-R-006 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=b1706d95-cddc-411b-a4ea-22d4b494f02b
+[2026-12-01 17:35:34.878] [PID 6964] Guia gerada: G-R-007 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=1e914433-69c6-4e46-9438-0d8cae7fc975
+[2026-12-01 17:35:35.126] [PID 6964] Guia gerada: G-R-008 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=ea20fbf0-7210-4912-8e5e-ec368567ea5f
+[2026-12-01 17:35:35.379] [PID 6964] Guia gerada: G-R-009 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=d31d4b0f-d5bd-4547-bcdc-0cd350d46c6a
+[2026-12-01 17:35:35.627] [PID 6964] Guia gerada: G-R-010 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=c3c89184-786f-441a-9289-0e82ac272b44
+[2026-12-01 17:35:35.870] [PID 6964] Guia gerada: G-R-011 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=6c24d58c-635c-40e4-96ba-8ba0c14edced
+[2026-12-01 17:35:36.130] [PID 6964] Guia gerada: G-R-012 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=e5ad716b-5e18-4e74-8333-dd2265253807
+[2026-12-01 17:35:36.373] [PID 6964] Guia gerada: G-R-013 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=2e38709d-cbb8-4d23-9b26-1b4d283bfebf
+[2026-12-01 17:35:36.627] [PID 6964] Guia gerada: G-R-014 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=b7737e0a-971e-494f-a7c7-8084d1222f3a
+[2026-12-01 17:35:36.878] [PID 6964] Guia gerada: G-R-015 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=d30d231a-e9eb-40e6-ad73-9a15bc8ad912
+[2026-12-01 17:35:37.132] [PID 6964] Guia gerada: G-R-016 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=677b2d2b-589b-48b1-87ab-162ba50a3db5
+[2026-12-01 17:35:37.403] [PID 6964] Guia gerada: G-R-017 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=3bee1aab-121c-4076-b70e-15d183281569
+[2026-12-01 17:35:37.649] [PID 6964] Guia gerada: G-R-018 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=1881d1ca-d4f3-4655-860e-6e653d6c7119
+[2026-12-01 17:35:37.898] [PID 6964] Guia gerada: G-R-019 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=556261a7-b499-45b5-bc99-89c29fddecaa
+[2026-12-01 17:35:38.148] [PID 6964] Guia gerada: G-R-020 | Hospital: H-Recife | ApproximateReceiveCount=1 | MessageId=614f6095-ca18-4c43-bef6-b0ab5a15044e
+[2026-12-01 17:35:38.395] [PID 6964] ERRO ao processar MessageId=dae46ce4-8526-4244-a33b-46fb52cdff00 | ApproximateReceiveCount=1 | Motivo: Campo 'requisicaoId' ausente ou invalido. | Body={"hospital": "H-Recife", "observacao": "pedido invalido sem requisicaoId"} | Mensagem NAO apagada (retornara apos VisibilityTimeout)
+[2026-12-01 17:35:53.424] [PID 6964] ERRO ao processar MessageId=dae46ce4-8526-4244-a33b-46fb52cdff00 | ApproximateReceiveCount=2 | Motivo: Campo 'requisicaoId' ausente ou invalido. | Body={"hospital": "H-Recife", "observacao": "pedido invalido sem requisicaoId"} | Mensagem NAO apagada (retornara apos VisibilityTimeout)
+[2026-12-01 17:36:08.453] [PID 6964] ERRO ao processar MessageId=dae46ce4-8526-4244-a33b-46fb52cdff00 | ApproximateReceiveCount=3 | Motivo: Campo 'requisicaoId' ausente ou invalido. | Body={"hospital": "H-Recife", "observacao": "pedido invalido sem requisicaoId"} | Mensagem NAO apagada (retornara apos VisibilityTimeout)
+[2026-12-01 17:36:23.459] [PID 6964] ERRO ao processar MessageId=dae46ce4-8526-4244-a33b-46fb52cdff00 | ApproximateReceiveCount=4 | Motivo: Campo 'requisicaoId' ausente ou invalido. | Body={"hospital": "H-Recife", "observacao": "pedido invalido sem requisicaoId"} | Mensagem NAO apagada (retornara apos VisibilityTimeout)
+[2026-12-01 17:36:28.478] [PID 6964] Consumidor encerrado | processadas=20 | falhas=4
+
+$ .\.venv\Scripts\python.exe criar_fila.py
+QueueUrl: http://localhost:9324/000000000000/guias
+VisibilityTimeout: 15
+ApproximateNumberOfMessages: 0
+ApproximateNumberOfMessagesNotVisible: 1
+PowerShell: $env:QUEUE_URL="http://localhost:9324/000000000000/guias"
+Bash:       export QUEUE_URL="http://localhost:9324/000000000000/guias"

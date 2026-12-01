@@ -1,0 +1,25 @@
+﻿$ docker compose up -d
+ Container rota-vital-elasticmq Running
+
+$ docker compose ps
+NAME                   IMAGE                                  COMMAND                  SERVICE     CREATED          STATUS          PORTS
+rota-vital-elasticmq   softwaremill/elasticmq-native:latest   "/sbin/tini -- /opt/…"   elasticmq   55 seconds ago   Up 53 seconds   0.0.0.0:9324-9325->9324-9325/tcp, [::]:9324-9325->9324-9325/tcp
+
+$ .\.venv\Scripts\python.exe criar_fila.py --purge
+Fila 'guias' limpa via purge_queue.
+QueueUrl: http://localhost:9324/000000000000/guias
+VisibilityTimeout: 15
+ApproximateNumberOfMessages: 0
+ApproximateNumberOfMessagesNotVisible: 0
+PowerShell: $env:QUEUE_URL="http://localhost:9324/000000000000/guias"
+Bash:       export QUEUE_URL="http://localhost:9324/000000000000/guias"
+
+$ Invoke-WebRequest http://localhost:9324/?Action=ListQueues
+<ListQueuesResponse xmlns="http://queue.amazonaws.com/doc/2012-11-05/">
+        <ListQueuesResult>
+          <QueueUrl>http://localhost:9324/000000000000/guias</QueueUrl>
+        </ListQueuesResult>
+        <ResponseMetadata>
+          <RequestId>00000000-0000-0000-0000-000000000000</RequestId>
+        </ResponseMetadata>
+      </ListQueuesResponse>

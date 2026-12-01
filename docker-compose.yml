@@ -1,0 +1,8 @@
+services:
+  elasticmq:
+    image: softwaremill/elasticmq-native:latest
+    container_name: rota-vital-elasticmq
+    ports:
+      - "9324:9324"
+      - "9325:9325"
+    restart: unless-stopped
