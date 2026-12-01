@@ -1,68 +1,25 @@
-# Roteiro de Vídeo — Atividade 2 (Mensageria · Rota Vital)
+# Roteiro Rápido de Vídeo (1 Único Clique · ~50 segundos)
 
-**Duração alvo:** até **2 minutos e 50 segundos** (limite: **3 minutos**).  
-**Formato:** gravação de tela com 3 terminais visíveis (ou alternância rápida) + narração objetiva em português.
-
----
-
-## Preparação antes de gravar (30s fora do vídeo)
-
-1. Abrir o diretório `atividade_2_mensageria` e ativar o ambiente virtual:
-   ```powershell
-   .\.venv\Scripts\Activate.ps1
-   ```
-2. Garantir que o container ElasticMQ está rodando e a fila `guias` está vazia:
-   ```powershell
-   docker compose up -d
-   python criar_fila.py --purge
-   ```
-3. Deixar 3 terminais preparados:
-   - **Terminal 1:** Consumidor A (`python consumidor.py`)
-   - **Terminal 2:** Consumidor B (`python consumidor.py`)
-   - **Terminal 3:** Comandos Docker, `criar_fila.py` e `produtor.py`
+Você não precisa digitar nenhum comando nem abrir vários terminais na mão!  
+O arquivo **`GRAVAR_VIDEO.bat`** faz **tudo sozinho** numa única tela dividida em 3 painéis.
 
 ---
 
-## Sequência do Vídeo (<= 3 minutos)
+## Como gravar em menos de 1 minuto
 
-### Bloco 1 — Fila ElasticMQ no ar e `VisibilityTimeout=15` (`0:00 – 0:40`)
-- **Na tela (Terminal 3):**
-  ```powershell
-  docker compose ps
-  python criar_fila.py
-  ```
-- **O que mostrar:**
-  - Container `rota-vital-elasticmq` (`softwaremill/elasticmq-native`) em execução na porta `9324`.
-  - Saída do `criar_fila.py` exibindo `QueueUrl` (`http://localhost:9324/000000000000/guias`) e `VisibilityTimeout: 15`.
-- **Fala objetiva:**
-  > "Estou usando o Caminho A com ElasticMQ local em Docker na porta 9324. Aqui o container está no ar e o script `criar_fila.py` garante a fila `guias` com `VisibilityTimeout` de 15 segundos."
+1. Abra o gravador de tela (`Win + Alt + R` na Xbox Game Bar ou OBS).
+2. Dê **duplo-clique** em **`GRAVAR_VIDEO.bat`** (ou rode `.\GRAVAR_VIDEO.bat` no terminal).
+3. Ele vai abrir automaticamente **uma única janela maximizada com 3 painéis** e rodar tudo na ordem certa em ~48 segundos:
 
-### Bloco 2 — Dois consumidores paralelos com PIDs distintos (`0:40 – 1:40`)
-- **Na tela:**
-  1. Iniciar `python consumidor.py` no **Terminal 1** (exibe `[PID <A>]`).
-  2. Iniciar `python consumidor.py` no **Terminal 2** (exibe `[PID <B>]`).
-  3. No **Terminal 3**, executar:
-     ```powershell
-     python produtor.py
-     ```
-- **O que mostrar:**
-  - Saída do `produtor.py` enviando 20 pedidos válidos (`R-001` a `R-020`) e 1 pedido inválido (sem `requisicaoId`).
-  - Os dois terminais de consumidores processando em paralelo, exibindo **PIDs diferentes**, gerando as guias `G-R-001`..`G-R-020` para `H-Recife` e dividindo o trabalho entre si (mostrando também que a ordem entre PIDs não é estritamente sequencial em fila Standard).
-- **Fala objetiva:**
-  > "Com dois consumidores concorrentes em processos separados, cada um exibe seu próprio PID. Ao rodar o produtor com 21 mensagens, as 20 requisições válidas são divididas entre os dois PIDs, cada mensagem é entregue a um consumidor por vez e só é apagada via `delete_message` após gerar a guia `G-<requisicaoId>`."
+### O que falar enquanto assiste na tela (3 frases curtas):
 
-### Bloco 3 — Reentrega da mensagem inválida a cada 15s (`1:40 – 2:35`)
-- **Na tela (Terminal 1 ou 2, mantendo um consumidor rodando após parar o outro com Ctrl+C):**
-  - Aguardar ~35–45 segundos observando o log do pedido sem `requisicaoId`.
-- **O que mostrar:**
-  - A linha de erro exibindo `[PID <X>] ERRO ao processar ... | ApproximateReceiveCount=1`, depois ~15 segundos depois `ApproximateReceiveCount=2`, e ~15 segundos depois `ApproximateReceiveCount=3`, com a indicação de que `delete_message` **não** foi chamado.
-- **Fala objetiva:**
-  > "A 21ª mensagem não possui `requisicaoId`. O consumidor registra o erro sem chamar `delete_message`. Como o `VisibilityTimeout` é de 15 segundos, após esse tempo a mensagem volta para a fila e é reentregue com `ApproximateReceiveCount` incrementado de 1 para 2, 3 e assim por diante."
+- **`0:00 – 0:07` (Painel de cima mostrando o Docker e a fila):**
+  > *"Aqui está o ElasticMQ rodando em Docker na porta 9324 e a fila `guias` configurada com `VisibilityTimeout` de 15 segundos, com dois consumidores já aguardando nos painéis de baixo."*
 
-### Bloco 4 — Encerramento (`2:35 – 2:50`)
-- **Na tela (Terminal 3):**
-  ```powershell
-  python criar_fila.py --purge
-  ```
-- **Fala objetiva:**
-  > "Isso comprova a garantia *at-least-once* do SQS, a importância da idempotência nas guias e por que uma Dead-Letter Queue seria necessária em produção para isolar mensagens inválidas após `maxReceiveCount` tentativas."
+- **`0:07 – 0:16` (Produtor dispara e os 2 painéis de baixo dividem as 20 guias):**
+  > *"O produtor publica 20 requisições válidas do Rota Vital e 1 inválida sem `requisicaoId`. Nos dois painéis inferiores, cada consumidor tem um PID diferente, divide as 20 guias `G-R-001` a `G-R-020` meio a meio e só apaga cada mensagem com `delete_message` após processar."*
+
+- **`0:16 – 0:48` (Mensagem inválida voltando a cada 15s):**
+  > *"Já a 21ª mensagem, sem `requisicaoId`, gera erro e não é apagada da fila. Por causa do `VisibilityTimeout` de 15 segundos, ela volta automaticamente para a fila a cada 15 segundos com o `ApproximateReceiveCount` subindo de 1 para 2 e 3."*
+
+4. Quando aparecer **`=== FIM DA DEMONSTRACAO (PODE PARAR A GRAVACAO!) ===`**, encerre a gravação!
